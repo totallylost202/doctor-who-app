@@ -2,6 +2,9 @@ import tkinter as tk
 from tkinter import messagebox
 import sqlite3
 from search import search_db
+import requests
+from PIL import Image, ImageTk
+from io import BytesIO
 
 window = tk.Tk()
 window.title("Doctor Who Episode Search")
@@ -14,6 +17,8 @@ season_entry = tk.Entry(window)
 season_label.pack()
 season_entry.pack()
 
+image_references = []
+
 def search():
     try:
         season = int(season_entry.get())
@@ -25,6 +30,8 @@ def search():
     rows = search_db(cursor, season)
     conn.close()
     result_text.delete("1.0", tk.END)
+    image_references.clear()
+
     if not rows:
         messagebox.showinfo(
             "No Results",
@@ -32,7 +39,7 @@ def search():
         )
         return
     for row in rows:
-        season_number, episode_number, title, rating = row
+        season_number, episode_number, title, rating, image = row
         result_text.insert(
             tk.END,
             f"Season {season_number}, Episode {episode_number}\n"
@@ -40,6 +47,23 @@ def search():
             f"Rating: {rating}\n"
             f"{'-' * 30}\n"
         )
+        if image:
+            try:
+                response = requests.get(image, timeout=10)
+                response.raise_for_status()
+                image_data = BytesIO(response.content)
+                pil_img = Image.open(image_data)
+                pil_img.thumbnail((150, 100))
+                tk_image = ImageTk.PhotoImage(pil_img)
+                image_references.append(tk_image)
+                result_text.image_create(tk.END, image=tk_image)
+                result_text.insert(
+                    tk.END,
+                    "\n"
+                )
+            except (requests.exceptions.RequestException, OSError):
+                continue
+
 
 search_button = tk.Button(
     window,
