@@ -14,6 +14,7 @@ The project includes command-line, Streamlit, Tkinter, and Flask interfaces.
 - Displays up to 10 episodes, ordered by rating
 - Handles invalid input and missing results
 - Provides command-line, desktop, and web interfaces
+- Displays an image of each episode when available
 
 ## Requirements
 
