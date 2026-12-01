@@ -13,17 +13,18 @@ class TestDoctorWhoSearch(unittest.TestCase):
                 season INTEGER,
                 episode INTEGER,
                 title TEXT,
-                rating REAL
+                rating REAL,
+                image TEXT
             )
         """)
 
         self.cursor.executemany("""
-            INSERT INTO episodes (season, episode, title, rating)
-            VALUES (?, ?, ?, ?)
+            INSERT INTO episodes (season, episode, title, rating, image)
+            VALUES (?, ?, ?, ?, ?)
         """, [
-            (6, 1, "Episode A", 8.2),
-            (6, 2, "Episode B", 9.1),
-            (5, 1, "Episode C", 7.5)
+            (6, 1, "Episode A", 8.2, "https://example.com/episode.jpg"),
+            (6, 2, "Episode B", 9.1, "https://example.com/episode.jpg"),
+            (5, 1, "Episode C", 7.5, "https://example.com/episode.jpg")
         ])
 
         self.conn.commit()
@@ -60,6 +61,10 @@ class TestDoctorWhoSearch(unittest.TestCase):
         rows = search_db(self.cursor, 6)
 
         self.assertEqual(len(rows), 10)
+
+    def test_returns_img_url(self):
+        rows = search_db(self.cursor, 6)
+        self.assertEqual(rows[0][4], "https://example.com/episode.jpg")
 
     def tearDown(self):
         self.conn.close()
