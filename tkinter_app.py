@@ -59,7 +59,7 @@ def search():
                 result_text.image_create(tk.END, image=tk_image)
                 result_text.insert(
                     tk.END,
-                    "\n"
+                    "\n\n\n\n"
                 )
             except (requests.exceptions.RequestException, OSError):
                 continue
@@ -72,6 +72,12 @@ search_button = tk.Button(
 )
 search_button.pack()
 
-result_text = tk.Text(window)
-result_text.pack()
+frame = tk.Frame(window)
+frame.pack(fill=tk.BOTH, expand=True)
+result_text = tk.Text(frame)
+result_text.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+scrollbar = tk.Scrollbar(frame)
+scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
+scrollbar.config(command=result_text.yview)
+result_text.config(yscrollcommand=scrollbar.set)
 window.mainloop()
