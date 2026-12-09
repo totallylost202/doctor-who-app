@@ -19,7 +19,7 @@ season_entry.pack()
 
 image_references = []
 
-def search():
+def search(event=None):
     try:
         season = int(season_entry.get())
     except ValueError:
@@ -64,6 +64,7 @@ def search():
             except (requests.exceptions.RequestException, OSError):
                 continue
 
+season_entry.bind("<Return>", search)
 
 search_button = tk.Button(
     window,
