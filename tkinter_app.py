@@ -9,10 +9,10 @@ from io import BytesIO
 window = tk.Tk()
 window.title("Doctor Who Episode Search")
 
-label = tk.Label(window, text="Doctor Who Episode Search")
-label.pack()
+label = tk.Label(window, text="Doctor Who Episode Search", font=("Arial", 18, "bold"))
+label.pack(pady=10)
 
-season_label = tk.Label(window, text="Season")
+season_label = tk.Label(window, text="Season", font=("Arial", 16, "bold"))
 season_entry = tk.Entry(window)
 season_label.pack()
 season_entry.pack()
@@ -71,7 +71,7 @@ search_button = tk.Button(
     text="Search",
     command=search
 )
-search_button.pack()
+search_button.pack(pady=10)
 
 frame = tk.Frame(window)
 frame.pack(fill=tk.BOTH, expand=True)
