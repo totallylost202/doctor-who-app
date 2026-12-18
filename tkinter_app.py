@@ -19,6 +19,15 @@ season_entry.pack()
 
 image_references = []
 
+def read_img(image_url):
+    response = requests.get(image_url, timeout=10)
+    response.raise_for_status()
+    image_data = BytesIO(response.content)
+    pil_img = Image.open(image_data)
+    pil_img.thumbnail((150, 100))
+    tk_image = ImageTk.PhotoImage(pil_img)
+    return tk_image
+
 def search(event=None):
     try:
         season = int(season_entry.get())
@@ -49,12 +58,7 @@ def search(event=None):
         )
         if image:
             try:
-                response = requests.get(image, timeout=10)
-                response.raise_for_status()
-                image_data = BytesIO(response.content)
-                pil_img = Image.open(image_data)
-                pil_img.thumbnail((150, 100))
-                tk_image = ImageTk.PhotoImage(pil_img)
+                tk_image = read_img(image)
                 image_references.append(tk_image)
                 result_text.image_create(tk.END, image=tk_image)
                 result_text.insert(
