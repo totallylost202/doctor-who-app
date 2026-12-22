@@ -19,6 +19,7 @@ season_entry.pack()
 
 image_references = []
 
+
 def read_img(image_url):
     response = requests.get(image_url, timeout=10)
     response.raise_for_status()
@@ -70,12 +71,26 @@ def search(event=None):
 
 season_entry.bind("<Return>", search)
 
+def clear_results():
+    season_entry.delete(0, tk.END)
+    result_text.delete("1.0", tk.END)
+    image_references.clear()
+    season_entry.focus_set()
+
 search_button = tk.Button(
     window,
     text="Search",
     command=search
 )
+
+clear_button = tk.Button(
+    window,
+    text="Clear",
+    command=clear_results
+)
+
 search_button.pack(pady=10)
+clear_button.pack(pady=10)
 
 frame = tk.Frame(window)
 frame.pack(fill=tk.BOTH, expand=True)
