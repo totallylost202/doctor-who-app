@@ -48,14 +48,18 @@ def search(event=None):
             "No episodes found for this season."
         )
         return
+
     for row in rows:
         season_number, episode_number, title, rating, image = row
         result_text.insert(
             tk.END,
-            f"Season {season_number}, Episode {episode_number}\n"
+            f"Season {season_number}, Episode {episode_number}\n", "heading"
+        )
+        result_text.insert(
+            tk.END,
             f"{title}\n"
             f"Rating: {rating}\n"
-            f"{'-' * 30}\n"
+            f"{'-' * 30}\n", "normal"
         )
         if image:
             try:
@@ -77,24 +81,38 @@ def clear_results():
     image_references.clear()
     season_entry.focus_set()
 
+button_frame = tk.Frame(window)
+button_frame.pack(pady=10)
+
 search_button = tk.Button(
-    window,
+    button_frame,
     text="Search",
     command=search
 )
 
 clear_button = tk.Button(
-    window,
+    button_frame,
     text="Clear",
     command=clear_results
 )
 
-search_button.pack(pady=10)
-clear_button.pack(pady=10)
+search_button.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=5)
+clear_button.pack(side=tk.RIGHT, fill=tk.BOTH, expand=True, padx=5)
 
 frame = tk.Frame(window)
 frame.pack(fill=tk.BOTH, expand=True)
 result_text = tk.Text(frame)
+
+result_text.tag_configure(
+    "heading",
+    font=("Arial", 14, "bold")
+)
+
+result_text.tag_configure(
+    "normal",
+    font=("Arial", 12)
+)
+
 result_text.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
 scrollbar = tk.Scrollbar(frame)
 scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
